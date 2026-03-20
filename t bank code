@@ -1,0 +1,34 @@
+def is_prime(n):
+    """Проверяет, является ли число простым."""
+    if n < 2:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+
+    for i in range(3, int(n**0.5) + 1, 2):
+        if n % i == 0:
+            return False
+    return True
+
+
+
+def find_primes_in_range(start, end):
+    """Находит все простые числа в диапазоне [start, end]."""
+    primes = []
+    for num in range(start, end + 1):
+        if is_prime(num):
+            primes.append(num)
+    return primes
+
+
+
+# Пример использования
+if __name__ == "__main__":
+    start = int(input("Введите начало диапазона: "))
+    end = int(input("Введите конец диапазона: "))
+
+    prime_numbers = find_primes_in_range(start, end)
+    print(f"Простые числа в диапазоне [{start}, {end}]:")
+    print(prime_numbers)
